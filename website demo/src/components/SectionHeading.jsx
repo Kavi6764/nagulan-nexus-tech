@@ -42,13 +42,13 @@ export default function SectionHeading({
       )}
 
       <h2
-        className={`font-display text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl lg:text-[2.85rem] ${headingColor}`}
+        className={`font-display text-2xl font-extrabold leading-[1.12] tracking-tight sm:text-3xl lg:text-[2.2rem] ${headingColor}`}
       >
         {heading}
       </h2>
 
       {description && (
-        <p className={`mt-4 max-w-2xl text-base leading-relaxed sm:text-lg ${descColor}`}>
+        <p className={`mt-3.5 max-w-2xl text-sm leading-relaxed sm:text-base ${descColor}`}>
           {description}
         </p>
       )}

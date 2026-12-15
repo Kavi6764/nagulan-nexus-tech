@@ -68,19 +68,19 @@ export default function Services() {
                 transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                 className="lg:col-span-6"
               >
-                <div className="inline-flex items-center gap-2.5 rounded-full border border-orange-200 bg-[#FFF5F0] px-4 py-1.5">
-                  <span className="h-2 w-2 rounded-full bg-[#F45310]" aria-hidden="true" />
-                  <span className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#F45310]">
+                <div className="inline-flex items-center gap-2.5 rounded-full border border-neutral-200 bg-white px-4 py-1.5 shadow-sm">
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#F45310]" aria-hidden="true" />
+                  <span className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#0A0A0A]">
                     WHAT WE BUILD
                   </span>
                 </div>
 
-                <h1 className="mt-6 font-display text-4xl font-extrabold leading-[1.06] tracking-tight text-[#0A0A0A] sm:text-5xl lg:text-[3.5rem]">
+                <h1 className="mt-5 font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-[#0A0A0A] sm:text-4xl lg:text-[2.75rem]">
                   Helpful Digital Tools.{' '}
                   <span className="text-brand-gradient">Made Easy to Use.</span>
                 </h1>
 
-                <p className="mt-5 max-w-xl text-lg leading-relaxed text-neutral-600 sm:text-xl">
+                <p className="mt-4 max-w-xl text-base leading-relaxed text-neutral-600 sm:text-lg">
                   Explore what we can build for your business—each explained in simple words with
                   visual previews.
                 </p>
@@ -111,7 +111,19 @@ export default function Services() {
                 transition={{ duration: 0.55, delay: 0.14 }}
                 className="lg:col-span-6"
               >
-                <div className="rounded-3xl border border-neutral-200 bg-white p-6 shadow-[0_24px_60px_-15px_rgba(10,10,10,0.12)] sm:p-8">
+                <div className="relative overflow-hidden rounded-[2rem] border border-neutral-200/90 bg-white p-5 shadow-[0_24px_60px_-15px_rgba(10,10,10,0.12)] sm:p-7">
+                  <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#F45310] via-[#FDAA10] to-[#F45310]" />
+
+                  <div className="mb-5 overflow-hidden rounded-2xl border border-orange-100 bg-[#FFF9F5]">
+                    <img
+                      src="/images/pages/services-suite-visual.jpg"
+                      alt="Suite of connected websites, mobile phone apps, and business dashboards"
+                      className="h-44 w-full object-cover object-center sm:h-48"
+                      loading="eager"
+                      decoding="async"
+                    />
+                  </div>
+
                   <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#F45310]">
                     JUMP TO A SOLUTION
                   </p>
@@ -120,9 +132,9 @@ export default function Services() {
                       <a
                         key={service.id}
                         href={`#${service.id}`}
-                        className="group flex min-h-[56px] items-center gap-3 rounded-2xl border border-neutral-200 bg-[#FAFAFA] px-4 py-3 text-sm font-bold text-[#0A0A0A] transition-all hover:border-[#F45310] hover:bg-[#FFF5F0] hover:text-[#F45310]"
+                        className="group flex min-h-[56px] items-center gap-3 rounded-2xl border border-neutral-200/90 bg-[#FAFAFA] px-4 py-3 text-sm font-bold text-[#0A0A0A] transition-all hover:border-[#F45310]/60 hover:bg-[#FFF5F0] hover:text-[#F45310]"
                       >
-                        <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-[#F45310] shadow-sm group-hover:bg-[#F45310] group-hover:text-white">
+                        <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-orange-100 bg-white text-[#F45310] shadow-sm transition-colors group-hover:border-transparent group-hover:bg-brand-gradient group-hover:text-white">
                           <IconResolver name={service.iconName} className="h-4 w-4" />
                         </span>
                         <span className="leading-snug">{service.title}</span>
@@ -154,8 +166,9 @@ export default function Services() {
                   whileInView={shouldReduceMotion ? {} : { opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.15 }}
                   transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                  className="scroll-mt-28 overflow-hidden rounded-3xl border border-neutral-200 bg-white shadow-card transition-all duration-300 hover:border-[#F45310]/40"
+                  className="relative scroll-mt-28 overflow-hidden rounded-3xl border border-neutral-200/90 bg-white shadow-card transition-all duration-300 hover:border-[#F45310]/45"
                 >
+                  <div className="h-1 w-full bg-gradient-to-r from-[#F45310] via-[#FDAA10] to-[#F45310]" />
                   <div className="grid grid-cols-1 lg:grid-cols-12">
                     {/* Left / Primary Content */}
                     <div className="p-7 sm:p-10 lg:col-span-7 lg:p-12">
@@ -214,7 +227,7 @@ export default function Services() {
                     {/* Right / Visual Banner + Plain Summary Panel */}
                     <div className="flex flex-col justify-between border-t border-neutral-200 bg-[#FFF5F0]/50 p-6 sm:p-8 lg:col-span-5 lg:border-l lg:border-t-0">
                       <div>
-                        <div className="group relative overflow-hidden rounded-2xl border border-neutral-800 bg-[#0A0A0A] shadow-md">
+                        <div className="group relative overflow-hidden rounded-2xl border border-neutral-200 bg-[#FFF5F0] shadow-md">
                           <img
                             src={service.bannerImage}
                             alt={service.bannerAlt}
@@ -223,14 +236,14 @@ export default function Services() {
                             className="aspect-[16/9] w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                           />
                           <div
-                            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/85 via-transparent to-transparent"
+                            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/75 via-transparent to-transparent"
                             aria-hidden="true"
                           />
                           <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 px-4 py-3">
                             <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#FDAA10]">
                               OPTION {service.code}
                             </span>
-                            <span className="rounded-full border border-white/20 bg-[#0A0A0A]/85 px-2.5 py-0.5 text-[11px] font-semibold text-white">
+                            <span className="rounded-full border border-white/25 bg-[#0A0A0A]/80 px-2.5 py-0.5 text-[11px] font-semibold text-white">
                               {service.idealFor}
                             </span>
                           </div>
@@ -297,17 +310,17 @@ export default function Services() {
           </div>
         </section>
 
-        {/* SECTION 3: SCROLL-DRAWN JOURNEY TIMELINE (BLACK + ORANGE) */}
-        <section className="border-t border-neutral-800 bg-[#0A0A0A] py-16 text-white sm:py-24">
+        {/* SECTION 3: SCROLL-DRAWN JOURNEY TIMELINE (WHITE, ORANGE & BLACK) */}
+        <section className="border-t border-neutral-200 bg-[#FAFAFA] py-16 text-[#0A0A0A] sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <SectionHeading
               label="STEP BY STEP"
               heading="How We Build Your Project From Day One"
               description="Clear, friendly steps so you always know what is happening."
-              theme="dark"
+              theme="light"
             />
 
-            <div className="mt-10 h-1 w-full overflow-hidden rounded-full bg-neutral-800">
+            <div className="mt-10 h-1.5 w-full overflow-hidden rounded-full bg-neutral-200">
               <div className="journey-progress-line bg-brand-gradient h-full w-full origin-left rounded-full" />
             </div>
 
@@ -323,19 +336,21 @@ export default function Services() {
                     delay: shouldReduceMotion ? 0 : idx * 0.05,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="relative flex flex-col justify-between rounded-2xl border border-neutral-800 bg-neutral-900 p-7"
+                  whileHover={shouldReduceMotion ? undefined : { y: -4 }}
+                  className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-neutral-200/90 bg-white p-7 shadow-card transition-all duration-300 hover:border-[#F45310]/45 hover:shadow-card-hover"
                 >
+                  <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#F45310] via-[#FDAA10] to-[#F45310] opacity-75 transition-opacity group-hover:opacity-100" />
                   <div>
                     <div className="flex items-center justify-between">
-                      <span className="font-mono text-sm font-semibold text-[#FDAA10]">
+                      <span className="rounded-full bg-[#FFF5F0] px-3 py-1 font-mono text-xs font-bold text-[#F45310]">
                         Step {item.stage}
                       </span>
                       {idx < developmentLifecycleData.length - 1 && (
-                        <ArrowRight className="h-4 w-4 text-neutral-400" aria-hidden="true" />
+                        <ArrowRight className="h-4 w-4 text-[#F45310]/70" aria-hidden="true" />
                       )}
                     </div>
-                    <h3 className="mt-4 font-display text-xl font-bold text-white">{item.title}</h3>
-                    <p className="mt-2.5 text-base leading-relaxed text-neutral-300">{item.detail}</p>
+                    <h3 className="mt-4 font-display text-xl font-bold text-[#0A0A0A]">{item.title}</h3>
+                    <p className="mt-2.5 text-base leading-relaxed text-neutral-600">{item.detail}</p>
                   </div>
                 </motion.div>
               ))}

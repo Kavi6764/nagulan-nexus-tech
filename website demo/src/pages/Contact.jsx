@@ -4,17 +4,28 @@ import { motion, useReducedMotion } from 'framer-motion';
 import {
   AlertCircle,
   ArrowRight,
+  Check,
+  CheckCircle2,
   Clock,
+  Code2,
+  Globe,
+  Lightbulb,
   Loader2,
   Mail,
   MapPin,
+  MessageCircleHeart,
+  MessageSquare,
+  PenTool,
   Phone,
+  Plug,
   Send,
+  Smartphone,
+  Tag,
+  User,
 } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
 import SectionHeading from '../components/SectionHeading';
 import MagneticButton from '../components/MagneticButton';
-import InteractiveCharacter from '../components/animations/InteractiveCharacter';
 import LottieBadge from '../components/animations/LottieBadge';
 import { pulseSparkLottie, successPulseLottie } from '../animations/lottieData';
 import { siteConfig } from '../data/siteConfig';
@@ -28,12 +39,12 @@ const INITIAL_FORM = {
 };
 
 const PROJECT_TOPICS = [
-  'Business Website',
-  'Mobile Phone App',
-  'Custom Business Software',
-  'Easy Screen Design',
-  'Connect Your Tools',
-  'Friendly Tech Advice',
+  { label: 'Business Website', Icon: Globe },
+  { label: 'Mobile Phone App', Icon: Smartphone },
+  { label: 'Custom Business Software', Icon: Code2 },
+  { label: 'Easy Screen Design', Icon: PenTool },
+  { label: 'Connect Your Tools', Icon: Plug },
+  { label: 'Friendly Tech Advice', Icon: Lightbulb },
 ];
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -196,19 +207,19 @@ export default function Contact() {
               transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
               className="lg:col-span-7"
             >
-              <div className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-[#FFF5F0] px-4 py-1.5">
+              <div className="inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-4 py-1.5 shadow-sm">
                 <LottieBadge animationData={pulseSparkLottie} className="h-4 w-4" />
-                <span className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#F45310]">
+                <span className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#0A0A0A]">
                   GET IN TOUCH
                 </span>
               </div>
 
-              <h1 className="mt-6 font-display text-4xl font-extrabold leading-[1.06] tracking-tight text-[#0A0A0A] sm:text-5xl lg:text-[3.5rem]">
+              <h1 className="mt-5 font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-[#0A0A0A] sm:text-4xl lg:text-[2.75rem]">
                 Tell Us Your Idea in{' '}
                 <span className="text-brand-gradient">Simple Words.</span>
               </h1>
 
-              <p className="mt-5 max-w-xl text-lg leading-relaxed text-neutral-600 sm:text-xl">
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-neutral-600 sm:text-lg">
                 Follow the 3 quick steps below to send us a message. We will reply with clear,
                 friendly advice.
               </p>
@@ -235,26 +246,36 @@ export default function Contact() {
               </div>
             </motion.div>
 
-            {/* Right Column: Friendly Character Card */}
+            {/* Right Column: Friendly Flat-Illustrated Support Card */}
             <motion.div
               initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.97 }}
               animate={shouldReduceMotion ? {} : { opacity: 1, scale: 1 }}
               transition={{ duration: 0.55, delay: 0.14 }}
               className="lg:col-span-5"
             >
-              <div className="flex flex-col items-center rounded-3xl border border-neutral-200 bg-white p-6 text-center shadow-[0_24px_60px_-15px_rgba(10,10,10,0.12)] sm:p-8">
-                <InteractiveCharacter
-                  state="happy"
-                  interactive
-                  shirtColor="#F45310"
-                  className="h-44 w-40"
-                />
-                <p className="mt-3 font-display text-lg font-bold text-[#0A0A0A]">
+              <div className="relative flex flex-col items-center overflow-hidden rounded-[2rem] border border-neutral-200/90 bg-white p-6 text-center shadow-[0_24px_60px_-15px_rgba(10,10,10,0.12)] sm:p-8">
+                <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#F45310] via-[#FDAA10] to-[#F45310]" />
+
+                <div className="w-full overflow-hidden rounded-2xl border border-orange-100 bg-[#FFF9F5]">
+                  <img
+                    src="/images/pages/contact-support-visual.jpg"
+                    alt="Friendly Nagulan Nexus Technology support partner ready to help"
+                    className="h-52 w-full object-cover object-center sm:h-56"
+                    loading="eager"
+                    decoding="async"
+                  />
+                </div>
+
+                <p className="mt-5 font-display text-lg font-bold text-[#0A0A0A]">
                   Friendly, Plain-English Support
                 </p>
-                <p className="mt-1 text-sm text-neutral-600">
+                <p className="mt-1.5 text-sm text-neutral-600">
                   No technical experience needed—just tell us what you want to make easier.
                 </p>
+                <span className="mt-4 inline-flex items-center gap-2 rounded-full border border-orange-200 bg-[#FFF5F0] px-3.5 py-1 text-xs font-bold text-[#F45310]">
+                  <MessageCircleHeart className="h-3.5 w-3.5" aria-hidden="true" />
+                  Clear &amp; Helpful Replies
+                </span>
               </div>
             </motion.div>
           </div>
@@ -273,59 +294,101 @@ export default function Contact() {
                 theme="light"
               />
 
-              <div className="mt-8 space-y-4">
+              <div className="mt-8 space-y-3.5">
                 {contactItems.map((item) => {
                   const Icon = item.icon;
                   return (
                     <div
                       key={item.label}
-                      className="flex items-start gap-4 rounded-2xl border border-neutral-200 bg-white p-5 shadow-card"
+                      className="group flex items-center gap-4 rounded-2xl border border-neutral-200/90 bg-white p-4 shadow-card transition-all duration-200 hover:border-[#F45310]/45 hover:shadow-card-hover sm:p-5"
                     >
-                      <div className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FFF5F0] text-[#F45310]">
+                      <div className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-orange-200 bg-[#FFF5F0] text-[#F45310] transition-colors group-hover:bg-brand-gradient group-hover:text-white">
                         <Icon className="h-5 w-5" aria-hidden="true" />
                       </div>
-                      <div>
-                        <p className="text-xs font-bold uppercase tracking-wider text-neutral-500">
+                      <div className="min-w-0">
+                        <p className="text-[11px] font-bold uppercase tracking-wider text-neutral-500">
                           {item.label}
                         </p>
-                        <p className="mt-1 text-base font-semibold text-[#0A0A0A]">{item.value}</p>
+                        <p className="mt-0.5 truncate text-sm font-semibold text-[#0A0A0A] sm:text-base">
+                          {item.value}
+                        </p>
                       </div>
                     </div>
                   );
                 })}
               </div>
+
+              <div className="mt-6 rounded-2xl border border-orange-200/80 bg-[#FFF9F5] p-5">
+                <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#F45310]">
+                  What Happens Next?
+                </p>
+                <ul className="mt-3 space-y-2.5 text-sm font-medium text-neutral-700">
+                  {[
+                    'We read your note carefully in plain English',
+                    'We reply with clear, friendly suggestions',
+                    'Zero pressure or confusing tech talk',
+                  ].map((point) => (
+                    <li key={point} className="flex items-center gap-2.5">
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-[#F45310]" aria-hidden="true" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
 
             <div className="lg:col-span-7">
-              <div className="rounded-3xl border border-neutral-200 bg-white p-6 shadow-card sm:p-10">
-                <div className="border-b border-neutral-200 pb-5">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#F45310]">
-                    EASY MESSAGE FORM
+              <div className="relative overflow-hidden rounded-3xl border border-neutral-200/90 bg-white p-6 shadow-[0_20px_50px_-20px_rgba(10,10,10,0.12)] sm:p-9">
+                <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#F45310] via-[#FDAA10] to-[#F45310]" />
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-200/80 pb-5">
+                  <div>
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#F45310]">
+                      EASY MESSAGE FORM
+                    </span>
+                    <h2 className="mt-1 font-display text-2xl font-bold text-[#0A0A0A]">
+                      Send Us a Message
+                    </h2>
+                  </div>
+                  <span className="rounded-full border border-orange-200 bg-[#FFF5F0] px-3 py-1 text-xs font-bold text-[#F45310]">
+                    Takes &lt; 2 mins
                   </span>
-                  <h2 className="mt-1.5 font-display text-2xl font-bold text-[#0A0A0A] sm:text-3xl">
-                    Send Us a Message
-                  </h2>
                 </div>
 
                 <div className="mt-6">
-                  <p className="text-sm font-bold text-[#0A0A0A]">
-                    Step 1: Click what you need (optional):
-                  </p>
-                  <div className="mt-3 flex flex-wrap gap-2.5">
-                    {PROJECT_TOPICS.map((topic) => {
-                      const active = selectedTopic === topic;
+                  <div className="flex items-center gap-2">
+                    <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#F45310] font-mono text-[11px] font-bold text-white">
+                      1
+                    </span>
+                    <p className="text-sm font-bold text-[#0A0A0A]">
+                      Step 1: Click what you need (optional):
+                    </p>
+                  </div>
+                  <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-3">
+                    {PROJECT_TOPICS.map(({ label, Icon }) => {
+                      const active = selectedTopic === label;
                       return (
                         <button
-                          key={topic}
+                          key={label}
                           type="button"
-                          onClick={() => handleTopicSelect(topic)}
-                          className={`min-h-[44px] rounded-full border px-4 py-2 text-sm font-semibold transition-all ${
+                          onClick={() => handleTopicSelect(label)}
+                          aria-pressed={active}
+                          className={`group flex min-h-[48px] items-center gap-2.5 rounded-2xl border px-3.5 py-2.5 text-left text-xs font-bold transition-all sm:text-sm ${
                             active
-                              ? 'border-[#F45310] bg-[#F45310] text-white shadow-sm'
-                              : 'border-neutral-200 bg-[#FAFAFA] text-[#0A0A0A] hover:border-[#F45310] hover:text-[#F45310]'
+                              ? 'border-[#F45310] bg-[#FFF5F0] text-[#F45310] shadow-sm ring-2 ring-[#F45310]/15'
+                              : 'border-neutral-200 bg-[#FAFAFA] text-[#0A0A0A] hover:border-[#F45310]/50 hover:bg-white'
                           }`}
                         >
-                          {topic}
+                          <span
+                            className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition-colors ${
+                              active
+                                ? 'bg-brand-gradient text-white'
+                                : 'border border-neutral-200 bg-white text-[#F45310]'
+                            }`}
+                          >
+                            <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                          </span>
+                          <span className="flex-1 leading-tight">{label}</span>
+                          {active && <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />}
                         </button>
                       );
                     })}
@@ -351,10 +414,26 @@ export default function Contact() {
                   </div>
                 )}
 
-                <form onSubmit={handleSubmit} noValidate className="mt-7 space-y-6">
-                  <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                <form onSubmit={handleSubmit} noValidate className="mt-7 space-y-5 border-t border-neutral-200/80 pt-6">
+                  <div className="flex items-center gap-2">
+                    <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#0A0A0A] font-mono text-[11px] font-bold text-white">
+                      2
+                    </span>
+                    <p className="text-sm font-bold text-[#0A0A0A]">
+                      Step 2: Fill in your details:
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div>
+                      <label htmlFor="fullName" className="mb-1.5 block text-xs font-bold text-[#0A0A0A]">
+                        Your Name <span className="text-[#F45310]">*</span>
+                      </label>
                       <div className="relative">
+                        <User
+                          className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400"
+                          aria-hidden="true"
+                        />
                         <input
                           id="fullName"
                           name="fullName"
@@ -365,27 +444,28 @@ export default function Contact() {
                           onChange={handleChange}
                           aria-invalid={Boolean(errors.fullName)}
                           aria-describedby={errors.fullName ? 'fullName-error' : undefined}
-                          placeholder=" "
-                          className={`peer min-h-[56px] w-full rounded-xl border bg-[#FAFAFA] px-4 pb-2 pt-6 text-base text-[#0A0A0A] focus:border-[#F45310] focus:bg-white focus:outline-none ${
-                            errors.fullName ? 'border-red-500' : 'border-neutral-300'
+                          placeholder="Type your name"
+                          className={`min-h-[48px] w-full rounded-2xl border bg-[#FAFAFA] py-2.5 pl-10 pr-4 text-sm text-[#0A0A0A] placeholder:text-neutral-400 focus:border-[#F45310] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#F45310]/10 ${
+                            errors.fullName ? 'border-red-500' : 'border-neutral-200'
                           }`}
                         />
-                        <label
-                          htmlFor="fullName"
-                          className="pointer-events-none absolute left-4 top-4 origin-left text-sm font-semibold text-neutral-500 transition-all duration-200 peer-focus:-translate-y-2.5 peer-focus:scale-75 peer-focus:text-[#F45310] peer-[:not(:placeholder-shown)]:-translate-y-2.5 peer-[:not(:placeholder-shown)]:scale-75"
-                        >
-                          Your Name <span className="text-red-600">*</span>
-                        </label>
                       </div>
                       {errors.fullName && (
-                        <p id="fullName-error" className="mt-1.5 text-sm font-medium text-red-600">
+                        <p id="fullName-error" className="mt-1.5 text-xs font-medium text-red-600">
                           {errors.fullName}
                         </p>
                       )}
                     </div>
 
                     <div>
+                      <label htmlFor="email" className="mb-1.5 block text-xs font-bold text-[#0A0A0A]">
+                        Your Email <span className="text-[#F45310]">*</span>
+                      </label>
                       <div className="relative">
+                        <Mail
+                          className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400"
+                          aria-hidden="true"
+                        />
                         <input
                           id="email"
                           name="email"
@@ -396,29 +476,30 @@ export default function Contact() {
                           onChange={handleChange}
                           aria-invalid={Boolean(errors.email)}
                           aria-describedby={errors.email ? 'email-error' : undefined}
-                          placeholder=" "
-                          className={`peer min-h-[56px] w-full rounded-xl border bg-[#FAFAFA] px-4 pb-2 pt-6 text-base text-[#0A0A0A] focus:border-[#F45310] focus:bg-white focus:outline-none ${
-                            errors.email ? 'border-red-500' : 'border-neutral-300'
+                          placeholder="name@email.com"
+                          className={`min-h-[48px] w-full rounded-2xl border bg-[#FAFAFA] py-2.5 pl-10 pr-4 text-sm text-[#0A0A0A] placeholder:text-neutral-400 focus:border-[#F45310] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#F45310]/10 ${
+                            errors.email ? 'border-red-500' : 'border-neutral-200'
                           }`}
                         />
-                        <label
-                          htmlFor="email"
-                          className="pointer-events-none absolute left-4 top-4 origin-left text-sm font-semibold text-neutral-500 transition-all duration-200 peer-focus:-translate-y-2.5 peer-focus:scale-75 peer-focus:text-[#F45310] peer-[:not(:placeholder-shown)]:-translate-y-2.5 peer-[:not(:placeholder-shown)]:scale-75"
-                        >
-                          Your Email <span className="text-red-600">*</span>
-                        </label>
                       </div>
                       {errors.email && (
-                        <p id="email-error" className="mt-1.5 text-sm font-medium text-red-600">
+                        <p id="email-error" className="mt-1.5 text-xs font-medium text-red-600">
                           {errors.email}
                         </p>
                       )}
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div>
+                      <label htmlFor="phone" className="mb-1.5 block text-xs font-bold text-[#0A0A0A]">
+                        Phone Number (Optional)
+                      </label>
                       <div className="relative">
+                        <Phone
+                          className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400"
+                          aria-hidden="true"
+                        />
                         <input
                           id="phone"
                           name="phone"
@@ -428,27 +509,28 @@ export default function Contact() {
                           onChange={handleChange}
                           aria-invalid={Boolean(errors.phone)}
                           aria-describedby={errors.phone ? 'phone-error' : undefined}
-                          placeholder=" "
-                          className={`peer min-h-[56px] w-full rounded-xl border bg-[#FAFAFA] px-4 pb-2 pt-6 text-base text-[#0A0A0A] focus:border-[#F45310] focus:bg-white focus:outline-none ${
-                            errors.phone ? 'border-red-500' : 'border-neutral-300'
+                          placeholder="Optional phone number"
+                          className={`min-h-[48px] w-full rounded-2xl border bg-[#FAFAFA] py-2.5 pl-10 pr-4 text-sm text-[#0A0A0A] placeholder:text-neutral-400 focus:border-[#F45310] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#F45310]/10 ${
+                            errors.phone ? 'border-red-500' : 'border-neutral-200'
                           }`}
                         />
-                        <label
-                          htmlFor="phone"
-                          className="pointer-events-none absolute left-4 top-4 origin-left text-sm font-semibold text-neutral-500 transition-all duration-200 peer-focus:-translate-y-2.5 peer-focus:scale-75 peer-focus:text-[#F45310] peer-[:not(:placeholder-shown)]:-translate-y-2.5 peer-[:not(:placeholder-shown)]:scale-75"
-                        >
-                          Phone Number (Optional)
-                        </label>
                       </div>
                       {errors.phone && (
-                        <p id="phone-error" className="mt-1.5 text-sm font-medium text-red-600">
+                        <p id="phone-error" className="mt-1.5 text-xs font-medium text-red-600">
                           {errors.phone}
                         </p>
                       )}
                     </div>
 
                     <div>
+                      <label htmlFor="subject" className="mb-1.5 block text-xs font-bold text-[#0A0A0A]">
+                        What Do You Need? <span className="text-[#F45310]">*</span>
+                      </label>
                       <div className="relative">
+                        <Tag
+                          className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400"
+                          aria-hidden="true"
+                        />
                         <input
                           id="subject"
                           name="subject"
@@ -458,20 +540,14 @@ export default function Contact() {
                           onChange={handleChange}
                           aria-invalid={Boolean(errors.subject)}
                           aria-describedby={errors.subject ? 'subject-error' : undefined}
-                          placeholder=" "
-                          className={`peer min-h-[56px] w-full rounded-xl border bg-[#FAFAFA] px-4 pb-2 pt-6 text-base text-[#0A0A0A] focus:border-[#F45310] focus:bg-white focus:outline-none ${
-                            errors.subject ? 'border-red-500' : 'border-neutral-300'
+                          placeholder="e.g. Business Website"
+                          className={`min-h-[48px] w-full rounded-2xl border bg-[#FAFAFA] py-2.5 pl-10 pr-4 text-sm text-[#0A0A0A] placeholder:text-neutral-400 focus:border-[#F45310] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#F45310]/10 ${
+                            errors.subject ? 'border-red-500' : 'border-neutral-200'
                           }`}
                         />
-                        <label
-                          htmlFor="subject"
-                          className="pointer-events-none absolute left-4 top-4 origin-left text-sm font-semibold text-neutral-500 transition-all duration-200 peer-focus:-translate-y-2.5 peer-focus:scale-75 peer-focus:text-[#F45310] peer-[:not(:placeholder-shown)]:-translate-y-2.5 peer-[:not(:placeholder-shown)]:scale-75"
-                        >
-                          What Do You Need? <span className="text-red-600">*</span>
-                        </label>
                       </div>
                       {errors.subject && (
-                        <p id="subject-error" className="mt-1.5 text-sm font-medium text-red-600">
+                        <p id="subject-error" className="mt-1.5 text-xs font-medium text-red-600">
                           {errors.subject}
                         </p>
                       )}
@@ -479,30 +555,31 @@ export default function Contact() {
                   </div>
 
                   <div>
+                    <label htmlFor="message" className="mb-1.5 block text-xs font-bold text-[#0A0A0A]">
+                      Tell Us About Your Idea <span className="text-[#F45310]">*</span>
+                    </label>
                     <div className="relative">
+                      <MessageSquare
+                        className="pointer-events-none absolute left-3.5 top-3.5 h-4 w-4 text-neutral-400"
+                        aria-hidden="true"
+                      />
                       <textarea
                         id="message"
                         name="message"
-                        rows={5}
+                        rows={4}
                         required
                         value={formData.message}
                         onChange={handleChange}
                         aria-invalid={Boolean(errors.message)}
                         aria-describedby={errors.message ? 'message-error' : undefined}
-                        placeholder=" "
-                        className={`peer w-full resize-y rounded-xl border bg-[#FAFAFA] px-4 pb-3 pt-7 text-base text-[#0A0A0A] focus:border-[#F45310] focus:bg-white focus:outline-none ${
-                          errors.message ? 'border-red-500' : 'border-neutral-300'
+                        placeholder="Write a few simple words about how we can help your business..."
+                        className={`w-full resize-y rounded-2xl border bg-[#FAFAFA] py-3 pl-10 pr-4 text-sm text-[#0A0A0A] placeholder:text-neutral-400 focus:border-[#F45310] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#F45310]/10 ${
+                          errors.message ? 'border-red-500' : 'border-neutral-200'
                         }`}
                       />
-                      <label
-                        htmlFor="message"
-                        className="pointer-events-none absolute left-4 top-4 origin-left text-sm font-semibold text-neutral-500 transition-all duration-200 peer-focus:-translate-y-2.5 peer-focus:scale-75 peer-focus:text-[#F45310] peer-[:not(:placeholder-shown)]:-translate-y-2.5 peer-[:not(:placeholder-shown)]:scale-75"
-                      >
-                        Tell Us About Your Idea <span className="text-red-600">*</span>
-                      </label>
                     </div>
                     {errors.message && (
-                      <p id="message-error" className="mt-1.5 text-sm font-medium text-red-600">
+                      <p id="message-error" className="mt-1.5 text-xs font-medium text-red-600">
                         {errors.message}
                       </p>
                     )}
@@ -541,13 +618,14 @@ export default function Contact() {
       </section>
 
       {/* SECTION 4: ADDITIONAL CONTACT CTA */}
-      <section className="border-t border-neutral-800 bg-[#0A0A0A] py-16 text-white sm:py-20">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-4 sm:px-6 md:flex-row md:items-center lg:px-8">
+      <section className="border-t border-neutral-200 bg-white py-16 text-[#0A0A0A] sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col items-start justify-between gap-8 rounded-3xl border border-orange-200/80 bg-gradient-to-r from-[#FFF9F5] via-white to-[#FFF5F0] px-6 py-10 shadow-card sm:px-10 md:flex-row md:items-center lg:px-12">
           <div>
-            <span className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#FDAA10]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-[#FFF5F0] px-3 py-1 font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#F45310]">
               NAGULAN NEXUS TECHNOLOGY
             </span>
-            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            <h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-[#0A0A0A] sm:text-3xl">
               Want to see examples first?
             </h2>
           </div>
@@ -555,7 +633,7 @@ export default function Contact() {
           <div className="flex flex-wrap gap-4">
             <Link
               to="/#demo"
-              className="group inline-flex min-h-[48px] items-center gap-2 rounded-full border border-neutral-700 px-6 py-3.5 font-display text-sm font-bold text-white transition-colors hover:border-[#F45310] hover:text-[#FDAA10]"
+              className="group inline-flex min-h-[48px] items-center gap-2 rounded-full border border-neutral-300 bg-white px-6 py-3.5 font-display text-sm font-bold text-[#0A0A0A] transition-colors hover:border-[#F45310] hover:text-[#F45310]"
             >
               <span>Try Interactive Demo</span>
               <ArrowRight
@@ -570,6 +648,7 @@ export default function Contact() {
               <span>See What We Build</span>
             </Link>
           </div>
+        </div>
         </div>
       </section>
     </PageTransition>

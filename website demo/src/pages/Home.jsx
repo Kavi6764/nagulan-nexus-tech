@@ -103,10 +103,10 @@ export default function Home() {
               <div className="lg:col-span-6">
                 <motion.div
                   {...heroFade(0)}
-                  className="inline-flex items-center gap-2.5 rounded-full border border-orange-200 bg-[#FFF5F0] px-4 py-1.5"
+                  className="inline-flex items-center gap-2.5 rounded-full border border-neutral-200 bg-white px-4 py-1.5 shadow-sm"
                 >
                   <span className="h-2.5 w-2.5 rounded-full bg-[#F45310]" aria-hidden="true" />
-                  <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#F45310]">
+                  <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#0A0A0A]">
                     Nagulan Nexus Technology
                   </span>
                 </motion.div>
@@ -115,7 +115,7 @@ export default function Home() {
                   variants={shouldReduceMotion ? undefined : splitTextContainer}
                   initial={shouldReduceMotion ? false : 'hidden'}
                   animate={shouldReduceMotion ? undefined : 'visible'}
-                  className="mt-6 font-display text-4xl font-extrabold leading-[1.06] tracking-tight text-[#0A0A0A] sm:text-5xl lg:text-[3.75rem]"
+                  className="mt-5 font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-[#0A0A0A] sm:text-4xl lg:text-[2.75rem]"
                 >
                   {['We', 'Turn', 'Your', 'Ideas', 'Into'].map((word) => (
                     <motion.span
@@ -126,7 +126,6 @@ export default function Home() {
                       {word}
                     </motion.span>
                   ))}
-                  <br className="hidden sm:inline" />
                   {['Easy', 'Websites', '&', 'Apps.'].map((word) => (
                     <motion.span
                       key={word}
@@ -140,7 +139,7 @@ export default function Home() {
 
                 <motion.p
                   {...heroFade(0.22)}
-                  className="mt-5 max-w-xl text-lg leading-relaxed text-neutral-600 sm:text-xl"
+                  className="mt-4 max-w-xl text-base leading-relaxed text-neutral-600 sm:text-lg"
                 >
                   Simple, helpful software for shops, offices, and growing businesses—made so anyone
                   can use it comfortably.
@@ -380,18 +379,13 @@ export default function Home() {
             </div>
 
             <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {servicesData.map((service, idx) => {
-                const bentoSpan =
-                  idx === 0 || idx === 3 || idx === 4 ? 'lg:col-span-2' : 'lg:col-span-1';
-                return (
-                  <ServiceCard
-                    key={service.id}
-                    service={service}
-                    index={idx}
-                    className={bentoSpan}
-                  />
-                );
-              })}
+              {servicesData.map((service, idx) => (
+                <ServiceCard
+                  key={service.id}
+                  service={service}
+                  index={idx}
+                />
+              ))}
             </div>
           </div>
         </section>
@@ -402,8 +396,8 @@ export default function Home() {
             <div className="mx-auto mb-12 max-w-2xl text-center">
               <SectionHeading
                 label="BEFORE & AFTER"
-                heading="Drag to Compare Old Way vs. With Us"
-                description="See how daily work becomes calmer and faster when everything lives on one screen."
+                heading="Compare the Old Way vs. With Us"
+                description="See how daily work becomes calmer and faster when everything lives on one clear screen."
                 theme="light"
                 align="center"
               />
@@ -443,50 +437,86 @@ export default function Home() {
               />
             </div>
 
-            <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {gettingStartedStepsData.map((item, idx) => (
-                <motion.div
-                  key={item.step}
-                  initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
-                  whileInView={shouldReduceMotion ? {} : { opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ delay: shouldReduceMotion ? 0 : idx * 0.07 }}
-                  className="flex flex-col items-start rounded-3xl border border-neutral-200 bg-white p-6 shadow-card"
-                >
-                  <div className="flex w-full items-center justify-between">
-                    <span className="bg-brand-gradient inline-flex h-11 w-11 items-center justify-center rounded-xl text-white">
-                      <IconResolver name={item.iconName} className="h-5 w-5" />
-                    </span>
-                    <span className="font-mono text-sm font-bold text-[#F45310]">
-                      Step {item.step}
-                    </span>
-                  </div>
-                  <h3 className="mt-5 font-display text-xl font-bold text-[#0A0A0A]">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-neutral-600 sm:text-base">
-                    {item.description}
-                  </p>
-                </motion.div>
-              ))}
-            </div>
-
-            {/* Black & Orange Final CTA */}
-            <div className="relative mt-14 overflow-hidden rounded-3xl border border-neutral-800 bg-[#0A0A0A] px-6 py-12 text-center text-white shadow-xl sm:px-12 sm:py-16">
+            <div className="relative mt-12">
               <div
-                className="pointer-events-none absolute left-1/2 top-0 h-48 w-96 -translate-x-1/2 rounded-full bg-[#F45310]/20 blur-3xl"
+                className="pointer-events-none absolute left-10 right-10 top-11 hidden h-0.5 bg-gradient-to-r from-[#F45310]/20 via-[#F45310]/50 to-[#FDAA10]/20 lg:block"
                 aria-hidden="true"
               />
-              <h2 className="relative font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                {gettingStartedStepsData.map((item, idx) => (
+                  <motion.div
+                    key={item.step}
+                    initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+                    whileInView={shouldReduceMotion ? {} : { opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ delay: shouldReduceMotion ? 0 : idx * 0.07 }}
+                    whileHover={shouldReduceMotion ? undefined : { y: -4 }}
+                    className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-neutral-200/90 bg-white p-6 shadow-card transition-all duration-300 hover:border-[#F45310]/45 hover:shadow-card-hover"
+                  >
+                    <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#F45310] via-[#FDAA10] to-[#F45310] opacity-75 transition-opacity group-hover:opacity-100" />
+                    <div>
+                      <div className="flex w-full items-center justify-between">
+                        <span className="bg-brand-gradient inline-flex h-10 w-10 items-center justify-center rounded-xl font-mono text-sm font-bold text-white shadow-sm">
+                          0{item.step}
+                        </span>
+                        {idx < gettingStartedStepsData.length - 1 ? (
+                          <ArrowRight
+                            className="hidden h-5 w-5 text-[#F45310]/70 transition-transform group-hover:translate-x-0.5 lg:block"
+                            aria-hidden="true"
+                          />
+                        ) : (
+                          <span className="rounded-full border border-orange-200 bg-[#FFF5F0] px-2.5 py-0.5 text-[11px] font-bold text-[#F45310]">
+                            Ready
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="mt-5 flex h-20 items-center justify-center rounded-2xl border border-orange-100/80 bg-[#FFF9F5] transition-colors group-hover:bg-[#FFF5F0]">
+                        <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-orange-200/80 bg-white text-[#F45310] shadow-sm transition-transform duration-300 group-hover:scale-110">
+                          <IconResolver name={item.iconName} className="h-6 w-6" />
+                        </span>
+                      </div>
+
+                      <h3 className="mt-5 font-display text-xl font-bold text-[#0A0A0A]">
+                        {item.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-neutral-600">
+                        {item.description}
+                      </p>
+                    </div>
+
+                    {idx < gettingStartedStepsData.length - 1 && (
+                      <div
+                        className="mt-4 flex justify-center text-[#F45310] lg:hidden"
+                        aria-hidden="true"
+                      >
+                        <ArrowDown className="h-5 w-5" />
+                      </div>
+                    )}
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+
+            {/* White, Orange & Black Final CTA */}
+            <div className="relative mt-14 overflow-hidden rounded-3xl border border-orange-200/80 bg-gradient-to-br from-white via-[#FFF9F5] to-[#FFF1E6] px-6 py-12 text-center text-[#0A0A0A] shadow-[0_20px_50px_-20px_rgba(244,83,16,0.2)] sm:px-12 sm:py-16">
+              <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#F45310] via-[#FDAA10] to-[#F45310]" />
+              <div
+                className="pointer-events-none absolute left-1/2 top-0 h-48 w-96 -translate-x-1/2 rounded-full bg-[#F45310]/10 blur-3xl"
+                aria-hidden="true"
+              />
+              <h2 className="relative font-display text-2xl font-extrabold tracking-tight text-[#0A0A0A] sm:text-4xl">
                 Ready to Make Your Work{' '}
                 <span className="text-brand-gradient">Simple &amp; Fast?</span>
               </h2>
-              <p className="relative mx-auto mt-4 max-w-xl text-base text-neutral-300 sm:text-lg">
+              <p className="relative mx-auto mt-3.5 max-w-xl text-sm text-neutral-600 sm:text-base">
                 Tell us what you need in everyday words and we will show you a clear plan.
               </p>
-              <div className="relative mt-8 flex justify-center">
+              <div className="relative mt-8 flex flex-wrap justify-center gap-4">
                 <MagneticButton>
                   <Link
                     to="/contact"
-                    className="bg-brand-gradient group inline-flex min-h-[56px] items-center gap-3 rounded-full px-10 py-4 font-display text-base font-bold text-white shadow-xl transition-transform hover:scale-[1.03] hover:shadow-brand-glow"
+                    className="bg-brand-gradient group inline-flex min-h-[54px] items-center gap-3 rounded-full px-9 py-3.5 font-display text-base font-bold text-white shadow-lg transition-transform hover:scale-[1.03] hover:shadow-brand-glow"
                   >
                     <span>Get Started Now</span>
                     <ArrowUpRight
@@ -495,6 +525,13 @@ export default function Home() {
                     />
                   </Link>
                 </MagneticButton>
+                <Link
+                  to="/services"
+                  className="inline-flex min-h-[54px] items-center gap-2 rounded-full border border-neutral-300 bg-white px-8 py-3.5 font-display text-base font-bold text-[#0A0A0A] shadow-sm transition-colors hover:border-[#0A0A0A] hover:bg-neutral-50"
+                >
+                  <span>Explore Services</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
               </div>
             </div>
           </div>
